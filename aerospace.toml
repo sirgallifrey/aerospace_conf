@@ -46,7 +46,8 @@ persistent-workspaces = [
 "X-Main",
 "Chat",
 "G-Other",
-"Mail"
+"Mail",
+"Q-Home",
 ] 
 
 # A callback that runs every time binding mode changes
@@ -129,11 +130,12 @@ on-mode-changed = []
     alt-equal = 'resize smart +50'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-    alt-a = 'workspace --auto-back-and-forth A' 
+    alt-a = 'workspace --auto-back-and-forth AI' 
     alt-b = 'workspace --auto-back-and-forth Browser'
     alt-c = 'workspace --auto-back-and-forth Chat'
     alt-d = 'workspace --auto-back-and-forth D'
     alt-g = 'workspace --auto-back-and-forth G-Other'
+    alt-q = 'workspace --auto-back-and-forth Q-Home'
     alt-m = 'workspace --auto-back-and-forth Mail'
     alt-s = 'workspace --auto-back-and-forth S'
     alt-v = 'workspace --auto-back-and-forth V'
@@ -143,11 +145,12 @@ on-mode-changed = []
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 
-    alt-shift-a = 'move-node-to-workspace A' 
+    alt-shift-a = 'move-node-to-workspace AI' 
     alt-shift-b = 'move-node-to-workspace Browser'
     alt-shift-c = 'move-node-to-workspace Chat'
     alt-shift-d = 'move-node-to-workspace D'
     alt-shift-g = 'move-node-to-workspace G-Other'
+    alt-shift-q = 'move-node-to-workspace Q-Home'
     alt-shift-m = 'move-node-to-workspace Mail'
     alt-shift-s = 'move-node-to-workspace S'
     alt-shift-v = 'move-node-to-workspace V'
@@ -183,3 +186,40 @@ on-mode-changed = []
     alt-shift-j = ['join-with down', 'mode main']
     alt-shift-k = ['join-with up', 'mode main']
     alt-shift-l = ['join-with right', 'mode main']
+
+[[on-window-detected]]
+    if.app-id = 'com.google.Chrome'
+    run = ['move-node-to-workspace Browser']
+  
+[[on-window-detected]]
+    if.app-id = 'org.alacritty'
+    run = ['move-node-to-workspace Z-Main']
+
+[[on-window-detected]]
+    if.app-id = 'com.microsoft.VSCode'
+    run = ['move-node-to-workspace X-Main']
+
+[[on-window-detected]]
+    if.app-id = 'com.microsoft.Outlook'
+    run = ['move-node-to-workspace Mail']
+    
+[[on-window-detected]]
+    if.app-id = 'com.microsoft.teams2'
+    run = ['move-node-to-workspace Chat']
+
+[[on-window-detected]]
+    if.app-id = 'com.tinyspeck.slackmacgap'
+    run = ['move-node-to-workspace Chat']
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.finder'
+    run = ['move-node-to-workspace Q-Home']
+
+[[on-window-detected]]
+    if.app-id = 'com.spotify.client'
+    run = ['move-node-to-workspace G-Other']
+
+[[on-window-detected]]
+    if.app-id = 'com.anthropic.claudefordesktop'
+    run = ['move-node-to-workspace AI']
+    
